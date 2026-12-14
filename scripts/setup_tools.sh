@@ -15,3 +15,5 @@ solc --version
 docker run --rm mythril/myth version
 python -c "import z3; print('z3', z3.get_version_string())"
 
+echo "[extra] Foundry:"
+forge --version || echo "Foundry not installed: run 'curl -L https://foundry.paradigm.xyz | bash && foundryup'"
