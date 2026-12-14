@@ -1,0 +1,9 @@
+crytic-compile==0.4.2
+mypy==2.4.1
+mypy_extensions==1.2.0
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.7
+slither-analyzer==0.11.6
+solc-select==1.2.0
+z3-solver==5.5.0.0
