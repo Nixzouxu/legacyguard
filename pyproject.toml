@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "legacyguard"
+version = "0.1.0"
+description = "Version-aware Solidity arithmetic & privilege risk analyzer (Slither plugin + Z3 feasibility proofs)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0-or-later" }
+dependencies = [
+  "slither-analyzer",
+  "solc-select",
+  "z3-solver",
+  "packaging",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "pytest-cov",
+  "ruff",
+  "mypy",
+  "pre-commit",
+]
+
+[project.entry-points."slither_analyzer.plugin"]
+legacyguard = "legacyguard.slither_plugin:make_plugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
