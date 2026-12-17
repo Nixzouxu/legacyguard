@@ -1,8 +1,5 @@
 import subprocess
-import sys
 from pathlib import Path
-
-import pytest
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -11,6 +8,7 @@ def run_slither(sol: Path, solc_version: str) -> str:
     subprocess.run(["solc-select", "use", solc_version], check=True, capture_output=True)
     proc = subprocess.run(
         ["slither", str(sol), "--detect", "lg-legacy-version"],
+        check=False,
         capture_output=True,
         text=True,
     )
@@ -25,7 +23,7 @@ def test_package_imports():
 
 def test_legacy_contract_is_flagged():
     out = run_slither(FIXTURES / "legacy_token_0612.sol", "0.6.12")
-    assert "lg-legacy-version" in out or "compiled with Solidity" in out
+    assert "compiled with Solidity" in out
 
 
 def test_checked_contract_is_not_flagged():
