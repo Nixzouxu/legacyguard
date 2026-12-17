@@ -16,12 +16,21 @@ htmlcov/
 .vscode/
 .idea/
 .DS_Store
+Thumbs.db
+desktop.ini
 
 # Hasil eksperimen mentah & dataset (besar / berlisensi sendiri)
 data/
 results/raw/
 *.log
 
+# Foundry (fase berikutnya)
+out/
+cache/
+
 # Secrets
 .env
 *.key
+
+# PoC privat (fase 5)
+poc/private/
