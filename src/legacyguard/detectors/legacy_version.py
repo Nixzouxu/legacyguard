@@ -19,7 +19,9 @@ class LegacyVersionDetector(AbstractDetector):
     WIKI_TITLE = "Legacy Solidity version"
     WIKI_DESCRIPTION = "Arithmetic is unchecked by default before Solidity 0.8.0."
     WIKI_EXPLOIT_SCENARIO = "See project documentation."
-    WIKI_RECOMMENDATION = "Use Solidity >= 0.8.0 or SafeMath for arithmetic on user-controlled values."
+    WIKI_RECOMMENDATION = (
+        "Use Solidity >= 0.8.0 or SafeMath for arithmetic on user-controlled values."
+    )
 
     def _detect(self):
         results = []
